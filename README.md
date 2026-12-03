@@ -1,42 +1,41 @@
 # eaa-wcag-conformance-report
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk066-eaa-wcag-conformance-report/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk066-eaa-wcag-conformance-report/actions/workflows/ci.yml)
+Audit HTML and templates against WCAG 2.2 AA and produce a per-criterion conformance report plus an accessibility statement draft for the European Accessibility Act (EAA).
 
-Audit HTML and templates against WCAG 2.2 AA and produce a per-criterion conformance report plus an accessibility statement draft for EAA. Not legal advice. Use before EU releases
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Not legal advice. Regulation last verified: 2026-12-03 (re-check before each delivery).
+The tool never certifies conformity. It reports what eight automated, heuristic rules found and which criteria still need a human review.
 
 ## Install
 
-```sh
-cargo add trysac-eaa-wcag-conformance-report --git https://github.com/Trysac/sk066-eaa-wcag-conformance-report
+```text
+cargo build --release
 ```
 
-Requires Rust 1.88 or newer. No dependencies outside the standard library.
+The binary is `eaa-report` (`target/release/eaa-report`). It uses no network, reads no environment variables and never executes the analysed code. The free Lite skill in `skill/eaa-wcag-conformance-report/` works without building it.
 
 ## Usage
 
-```rust
-use eaa_wcag_conformance_report::{Error, normalize};
+Commands, each with `--format json` (default) or `--format md`:
 
-// normalize trims surrounding whitespace and lower-cases the text.
-assert_eq!(normalize("  Hello World ").as_deref(), Ok("hello world"));
-
-// Blank input is rejected explicitly instead of returning an empty string.
-assert_eq!(eaa_wcag_conformance_report::normalize("   "), Err(Error::Blank));
+```text
+eaa-report check <path>
+eaa-report report <path>
+eaa-report statement <path> --scope scope.json
 ```
 
-## Documentation
+Input: `.html`, `.htm`, `.vue`, `.svelte`, `.cshtml`, `.j2`, `.erb`. One run and its output:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```text
+$ eaa-report check tests/fixtures/good --format json
+{"notice":"Not legal advice.","regulation_verified":"2026-12-03","count":0,"findings":[]}
+```
 
-## License
+Rules: SK066-R01 image without alt, R02 control without label, R03 html without lang, R04 heading level skip, R05 link or button without name, R06 zoom blocked, R07 positive tabindex, R08 aria-hidden on focusable. `report` marks each of the 55 level A and AA criteria as fail, pass (automated checks only), manual review required or not tested. See `docs/usage.md` and `docs/rules.md`.
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | No findings |
+| `1` | Findings (severity error) |
+| `2` | Usage error, missing path or unreadable input |
