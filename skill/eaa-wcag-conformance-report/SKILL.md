@@ -1,6 +1,6 @@
 ---
 name: eaa-wcag-conformance-report
-description: "Audit HTML and templates against WCAG 2.2 AA and produce a per-criterion conformance report plus an accessibility statement draft for EAA. Not legal advice. Use before EU releases."
+description: "Audit HTML and templates against WCAG 2.2 AA and produce a per-criterion conformance report plus an accessibility statement draft for EAA. Not legal advice. Use when preparing an EU release that falls under the European Accessibility Act."
 ---
 
 # EAA / WCAG 2.2 AA conformance report (Lite)

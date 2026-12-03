@@ -13,7 +13,8 @@ use eaa_wcag_conformance_report::{
 const DESC_A: &str = "Audit HTML and templates against WCAG 2.2 AA ";
 const DESC_B: &str = "and produce a per-criterion conformance report ";
 const DESC_C: &str = "plus an accessibility statement draft for EAA. ";
-const DESC_D: &str = "Not legal advice. Use before EU releases.";
+const DESC_D: &str = "Not legal advice. Use when preparing an EU release ";
+const DESC_E: &str = "that falls under the European Accessibility Act.";
 
 fn rules(src: &str) -> Vec<&'static str> {
     let found = scan_source("t.html", src);
@@ -447,7 +448,7 @@ fn lite_skill_and_readme_carry_the_notice() {
     let root = env!("CARGO_MANIFEST_DIR");
     let skill = fs::read_to_string(format!("{root}/skill/eaa-wcag-conformance-report/SKILL.md"));
     let skill = skill.expect("lite skill");
-    let want = format!("{DESC_A}{DESC_B}{DESC_C}{DESC_D}");
+    let want = format!("{DESC_A}{DESC_B}{DESC_C}{DESC_D}{DESC_E}");
     assert!(skill.contains(&want));
     assert!(skill.contains("name: eaa-wcag-conformance-report"));
     assert!(skill.contains("Not legal advice."));
