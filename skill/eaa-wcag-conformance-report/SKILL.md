@@ -1,6 +1,8 @@
 ---
 name: eaa-wcag-conformance-report
 description: "Audit HTML and templates against WCAG 2.2 AA and produce a per-criterion conformance report plus an accessibility statement draft for EAA. Not legal advice. Use when preparing an EU release that falls under the European Accessibility Act."
+metadata:
+  version: "1.0.0"
 ---
 
 # EAA / WCAG 2.2 AA conformance report (Lite)
@@ -14,6 +16,14 @@ Use when preparing an EU release that needs a WCAG 2.2 AA review.
 - "Make a WCAG / EAA conformance report."
 - "Prepare the accessibility statement."
 - Review of HTML, Vue, Svelte, Razor or Jinja templates before an EU launch.
+
+## When NOT to use
+
+- A full conformance claim from the static scan alone: many WCAG criteria need manual and assistive technology testing.
+- Native mobile apps: use android-compose-review, swiftui-ios-review or flutter-app-review for their accessibility checks.
+- Translation readiness: use i18n-extraction-audit.
+- Legal advice on EAA scope: the statement is a draft, not legal advice.
+- Runtime audits of a live site: use axe or Lighthouse in a browser; this skill reads HTML and templates.
 
 ## Agent flow
 
