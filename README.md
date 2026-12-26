@@ -13,6 +13,18 @@ cargo build --release
 
 The binary is `eaa-report` (`target/release/eaa-report`). It uses no network, reads no environment variables and never executes the analysed code. The free Lite skill in `skill/eaa-wcag-conformance-report/` works without building it.
 
+## Use it in an agent
+
+The skill is the folder `skill/eaa-wcag-conformance-report/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk066-eaa-wcag-conformance-report.git
+mkdir -p ~/.claude/skills
+cp -r sk066-eaa-wcag-conformance-report/skill/eaa-wcag-conformance-report ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Make a WCAG / EAA conformance report.") or call it by name: `/eaa-wcag-conformance-report`.
+
 ## Usage
 
 Commands, each with `--format json` (default) or `--format md`:
